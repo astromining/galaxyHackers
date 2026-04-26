@@ -1,0 +1,27 @@
+galaxy.config
+=============
+
+.. py:module:: galaxy.config
+
+.. autoapi-nested-parse::
+
+   Configuration and setup script for managing paths and settings.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   galaxy.config.settings
+   galaxy.config.required_paths
+
+
+Module Contents
+---------------
+
+.. py:data:: settings
+
+.. py:data:: required_paths
+

@@ -1,0 +1,835 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../../genindex.html" /><link rel="search" title="Search" href="../../../search.html" /><link rel="next" title="galaxy.grabber" href="../grabber/index.html" /><link rel="prev" title="galaxy.config" href="../config/index.html" />
+
+    <!-- Generated with Sphinx 8.2.3 and Furo 2024.08.06 -->
+        <title>galaxy.data - galaxyHackers documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=a02c27a8" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=354aac6f" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=302659d7" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=3526c4ec" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  --color-brand-primary: black;
+  --color-brand-content: #404040;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: white;
+  --color-brand-content: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: white;
+  --color-brand-content: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">galaxyHackers  documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
+  
+  
+  <span class="sidebar-brand-text">galaxyHackers  documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">galaxyHackers Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/overview.html">Overview</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Get Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/usage.html">Usage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../guides/development.html">Development</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Extra</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../../topics/changelog.html">Changelog</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../../index.html">API Reference</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of API Reference</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../index.html">galaxy</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle navigation of galaxy</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../collect_clusters/index.html">galaxy.collect_clusters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../collect_not_clusters/index.html">galaxy.collect_not_clusters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../config/index.html">galaxy.config</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">galaxy.data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../grabber/index.html">galaxy.grabber</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../main/index.html">galaxy.main</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../metrics/index.html">galaxy.metrics</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../models/index.html">galaxy.models</a><input class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle navigation of galaxy.models</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../models/alexnet_vgg/index.html">galaxy.models.alexnet_vgg</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../models/baseline/index.html">galaxy.models.baseline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../models/cnn_mlp/index.html">galaxy.models.cnn_mlp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../models/densenet/index.html">galaxy.models.densenet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../models/effnet/index.html">galaxy.models.effnet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../models/resnet18/index.html">galaxy.models.resnet18</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../models/spinalnet_resnet/index.html">galaxy.models.spinalnet_resnet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../models/spinalnet_vgg/index.html">galaxy.models.spinalnet_vgg</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../models/vitL16/index.html">galaxy.models.vitL16</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../models/yolo_class/index.html">galaxy.models.yolo_class</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../normalize/index.html">galaxy.normalize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../segmentation/index.html">galaxy.segmentation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../train/index.html">galaxy.train</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../util/index.html">galaxy.util</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../../_sources/autoapi/galaxy/data/index.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-galaxy.data">
+<span id="galaxy-data"></span><h1>galaxy.data<a class="headerlink" href="#module-galaxy.data" title="Link to this heading"></a></h1>
+<p>Script to get dataloaders</p>
+<section id="attributes">
+<h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading"></a></h2>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#galaxy.data.datasets_collection" title="galaxy.data.datasets_collection"><code class="xref py py-obj docutils literal notranslate"><span class="pre">datasets_collection</span></code></a></p></td>
+<td><p>Generate object that are not present in any of currently included datasets</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="classes">
+<h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#galaxy.data.ShiftAndMirrorPadTransform" title="galaxy.data.ShiftAndMirrorPadTransform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ShiftAndMirrorPadTransform</span></code></a></p></td>
+<td><p>Applies random shifts to coordinates for data augmentation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#galaxy.data.ClusterDataset" title="galaxy.data.ClusterDataset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ClusterDataset</span></code></a></p></td>
+<td><p>Custom PyTorch Dataset for cluster data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#galaxy.data.DatasetsInfo" title="galaxy.data.DatasetsInfo"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DatasetsInfo</span></code></a></p></td>
+<td><p>Class to manage and cache datasets for training and evaluation.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<div class="table-wrapper autosummary longtable docutils container">
+<table class="autosummary longtable docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#galaxy.data.shift_and_mirror_pad" title="galaxy.data.shift_and_mirror_pad"><code class="xref py py-obj docutils literal notranslate"><span class="pre">shift_and_mirror_pad</span></code></a>(→ torch.Tensor)</p></td>
+<td><p>Shifts the image by (shift_x, shift_y) and applies mirror-padding.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#galaxy.data.download_data" title="galaxy.data.download_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">download_data</span></code></a>(→ None)</p></td>
+<td><p>Downloads required data files.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#galaxy.data.get_positive_class" title="galaxy.data.get_positive_class"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_positive_class</span></code></a>(→ pandas.DataFrame)</p></td>
+<td><p>Combines multiple datasets to create the positive class.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#galaxy.data.get_cluster_catalog" title="galaxy.data.get_cluster_catalog"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_cluster_catalog</span></code></a>(→ astropy.coordinates.SkyCoord)</p></td>
+<td><p>Creates a SkyCoord catalog of known clusters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#galaxy.data.get_negative_class" title="galaxy.data.get_negative_class"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_negative_class</span></code></a>(→ pandas.DataFrame)</p></td>
+<td><p>Combines datasets to create the negative class.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#galaxy.data.get_non_cluster_catalog" title="galaxy.data.get_non_cluster_catalog"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_non_cluster_catalog</span></code></a>(→ astropy.coordinates.SkyCoord)</p></td>
+<td><p>Creates a SkyCoord catalog of non-cluster objects.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#galaxy.data.get_stars" title="galaxy.data.get_stars"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_stars</span></code></a>(→ astropy.coordinates.SkyCoord)</p></td>
+<td><p>Creates a SkyCoord catalog of Gaia catalog objects.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#galaxy.data.filter_candidates" title="galaxy.data.filter_candidates"><code class="xref py py-obj docutils literal notranslate"><span class="pre">filter_candidates</span></code></a>(→ astropy.coordinates.SkyCoord)</p></td>
+<td><p>Filters candidate objects based on angular distance and galactic latitude.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#galaxy.data.generate_random" title="galaxy.data.generate_random"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate_random</span></code></a>(→ pandas.DataFrame)</p></td>
+<td><p>Generates random sky coordinates for candidates.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#galaxy.data.generate_random_based" title="galaxy.data.generate_random_based"><code class="xref py py-obj docutils literal notranslate"><span class="pre">generate_random_based</span></code></a>(→ dict[galaxy.util.DataPart, ...)</p></td>
+<td><p>Generates random candidates based on existing datasets.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#galaxy.data.train_val_test_split" title="galaxy.data.train_val_test_split"><code class="xref py py-obj docutils literal notranslate"><span class="pre">train_val_test_split</span></code></a>(→ dict[galaxy.util.DataPart, ...)</p></td>
+<td><p>Splits the dataset into training, validation, and test sets.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#galaxy.data.ddos" title="galaxy.data.ddos"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ddos</span></code></a>(→ None)</p></td>
+<td><p>Generates cutouts for all data splits and saves them.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#galaxy.data.download_sample" title="galaxy.data.download_sample"><code class="xref py py-obj docutils literal notranslate"><span class="pre">download_sample</span></code></a>(dataset)</p></td>
+<td><p>Downloads dataset requested by the user.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#galaxy.data.create_dataloaders" title="galaxy.data.create_dataloaders"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create_dataloaders</span></code></a>(→ tuple[dict[galaxy.util.DataPart, ...)</p></td>
+<td><p>Creates datasets and dataloaders for each data part.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="module-contents">
+<h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="galaxy.data.shift_and_mirror_pad">
+<span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">shift_and_mirror_pad</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">torch.Tensor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shift_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shift_y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">torch.Tensor</span></span></span><a class="headerlink" href="#galaxy.data.shift_and_mirror_pad" title="Link to this definition"></a></dt>
+<dd><p>Shifts the image by (shift_x, shift_y) and applies mirror-padding.</p>
+<p>Parameters:
+- image (Tensor): Input tensor of shape (C, H, W)
+- shift_x (int): Horizontal shift (positive: right, negative: left)
+- shift_y (int): Vertical shift (positive: down, negative: up)</p>
+<p>Returns:
+- Tensor: Augmented image tensor of shape (C, H, W)</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="galaxy.data.ShiftAndMirrorPadTransform">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">ShiftAndMirrorPadTransform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_shift_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_shift_y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#galaxy.data.ShiftAndMirrorPadTransform" title="Link to this definition"></a></dt>
+<dd><p>Applies random shifts to coordinates for data augmentation.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="galaxy.data.ShiftAndMirrorPadTransform.max_shift_x">
+<span class="sig-name descname"><span class="pre">max_shift_x</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">20</span></em><a class="headerlink" href="#galaxy.data.ShiftAndMirrorPadTransform.max_shift_x" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="galaxy.data.ShiftAndMirrorPadTransform.max_shift_y">
+<span class="sig-name descname"><span class="pre">max_shift_y</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">20</span></em><a class="headerlink" href="#galaxy.data.ShiftAndMirrorPadTransform.max_shift_y" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="galaxy.data.ShiftAndMirrorPadTransform.shift_x">
+<span class="sig-name descname"><span class="pre">shift_x</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#galaxy.data.ShiftAndMirrorPadTransform.shift_x" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="galaxy.data.ShiftAndMirrorPadTransform.shift_y">
+<span class="sig-name descname"><span class="pre">shift_y</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></em><a class="headerlink" href="#galaxy.data.ShiftAndMirrorPadTransform.shift_y" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="galaxy.data.ShiftAndMirrorPadTransform.apply_shift">
+<span class="sig-name descname"><span class="pre">apply_shift</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ra_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dec_deg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#galaxy.data.ShiftAndMirrorPadTransform.apply_shift" title="Link to this definition"></a></dt>
+<dd><p>Applies the generated shift to given coordinates.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>ra_deg (float): Right ascension in degrees.
+dec_deg (float): Declination in degrees.</p>
+</dd>
+<dt>Returns:</dt><dd><p>tuple[float, float]: Shifted coordinates (RA, Dec).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="galaxy.data.ShiftAndMirrorPadTransform.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#galaxy.data.ShiftAndMirrorPadTransform.__call__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="galaxy.data.ClusterDataset">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">ClusterDataset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">images_dir_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description_csv_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#galaxy.data.ClusterDataset" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">torch.utils.data.Dataset</span></code></p>
+<p>Custom PyTorch Dataset for cluster data.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="galaxy.data.ClusterDataset.images_dir_path">
+<span class="sig-name descname"><span class="pre">images_dir_path</span></span><a class="headerlink" href="#galaxy.data.ClusterDataset.images_dir_path" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="galaxy.data.ClusterDataset.description_df">
+<span class="sig-name descname"><span class="pre">description_df</span></span><a class="headerlink" href="#galaxy.data.ClusterDataset.description_df" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="galaxy.data.ClusterDataset.transform">
+<span class="sig-name descname"><span class="pre">transform</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#galaxy.data.ClusterDataset.transform" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="galaxy.data.ClusterDataset.__len__">
+<span class="sig-name descname"><span class="pre">__len__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#galaxy.data.ClusterDataset.__len__" title="Link to this definition"></a></dt>
+<dd><p>Returns the total number of samples.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="galaxy.data.ClusterDataset.__getitem__">
+<span class="sig-name descname"><span class="pre">__getitem__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="headerlink" href="#galaxy.data.ClusterDataset.__getitem__" title="Link to this definition"></a></dt>
+<dd><p>Gets a single sample by index.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>idx (int): Index of the sample.</p>
+</dd>
+<dt>Returns:</dt><dd><p>dict: Dictionary containing image, label, and metadata.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="galaxy.data.ClusterDataset._read_img">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">_read_img</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fits_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pathlib.Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">torch.Tensor</span></span></span><a class="headerlink" href="#galaxy.data.ClusterDataset._read_img" title="Link to this definition"></a></dt>
+<dd><p>Reads a FITS image from the given path.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>fits_path (Path): Path to the FITS file.</p>
+</dd>
+<dt>Returns:</dt><dd><p>torch.Tensor: Tensor representation of the image.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="galaxy.data.ClusterDataset.show_img">
+<span class="sig-name descname"><span class="pre">show_img</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#galaxy.data.ClusterDataset.show_img" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="galaxy.data.download_data">
+<span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">download_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#galaxy.data.download_data" title="Link to this definition"></a></dt>
+<dd><p>Downloads required data files.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="galaxy.data.get_positive_class">
+<span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">get_positive_class</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pandas.DataFrame</span></span></span><a class="headerlink" href="#galaxy.data.get_positive_class" title="Link to this definition"></a></dt>
+<dd><p>Combines multiple datasets to create the positive class.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>pd.DataFrame: Combined positive class dataset.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="galaxy.data.get_cluster_catalog">
+<span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">get_cluster_catalog</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">astropy.coordinates.SkyCoord</span></span></span><a class="headerlink" href="#galaxy.data.get_cluster_catalog" title="Link to this definition"></a></dt>
+<dd><p>Creates a SkyCoord catalog of known clusters.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>coord.SkyCoord: Catalog of clusters as a SkyCoord object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="galaxy.data.get_negative_class">
+<span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">get_negative_class</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pandas.DataFrame</span></span></span><a class="headerlink" href="#galaxy.data.get_negative_class" title="Link to this definition"></a></dt>
+<dd><p>Combines datasets to create the negative class.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>pd.DataFrame: Combined dataset of negative class.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="galaxy.data.get_non_cluster_catalog">
+<span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">get_non_cluster_catalog</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">astropy.coordinates.SkyCoord</span></span></span><a class="headerlink" href="#galaxy.data.get_non_cluster_catalog" title="Link to this definition"></a></dt>
+<dd><p>Creates a SkyCoord catalog of non-cluster objects.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>coord.SkyCoord: Catalog of non-cluster objects as a SkyCoord object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="galaxy.data.get_stars">
+<span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">get_stars</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">astropy.coordinates.SkyCoord</span></span></span><a class="headerlink" href="#galaxy.data.get_stars" title="Link to this definition"></a></dt>
+<dd><p>Creates a SkyCoord catalog of Gaia catalog objects.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>coord.SkyCoord: Catalog of stars as a SkyCoord object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="galaxy.data.DatasetsInfo">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">DatasetsInfo</span></span><a class="headerlink" href="#galaxy.data.DatasetsInfo" title="Link to this definition"></a></dt>
+<dd><p>Class to manage and cache datasets for training and evaluation.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="galaxy.data.DatasetsInfo._clusters">
+<span class="sig-name descname"><span class="pre">_clusters</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#galaxy.data.DatasetsInfo._clusters" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="galaxy.data.DatasetsInfo._expanded_clusters">
+<span class="sig-name descname"><span class="pre">_expanded_clusters</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#galaxy.data.DatasetsInfo._expanded_clusters" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="galaxy.data.DatasetsInfo._stars">
+<span class="sig-name descname"><span class="pre">_stars</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#galaxy.data.DatasetsInfo._stars" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="galaxy.data.DatasetsInfo._non_clusters">
+<span class="sig-name descname"><span class="pre">_non_clusters</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#galaxy.data.DatasetsInfo._non_clusters" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="galaxy.data.DatasetsInfo._test_sample">
+<span class="sig-name descname"><span class="pre">_test_sample</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#galaxy.data.DatasetsInfo._test_sample" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="galaxy.data.DatasetsInfo.load_clusters">
+<span class="sig-name descname"><span class="pre">load_clusters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pandas.DataFrame</span></span></span><a class="headerlink" href="#galaxy.data.DatasetsInfo.load_clusters" title="Link to this definition"></a></dt>
+<dd><p>Loads the positive class dataset.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>pd.DataFrame: Positive class dataset.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="galaxy.data.DatasetsInfo.load_test_sample">
+<span class="sig-name descname"><span class="pre">load_test_sample</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pandas.DataFrame</span></span></span><a class="headerlink" href="#galaxy.data.DatasetsInfo.load_test_sample" title="Link to this definition"></a></dt>
+<dd><p>Loads the test sample dataset.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>pd.DataFrame: Test sample dataset.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="galaxy.data.DatasetsInfo.load_stars">
+<span class="sig-name descname"><span class="pre">load_stars</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pandas.DataFrame</span></span></span><a class="headerlink" href="#galaxy.data.DatasetsInfo.load_stars" title="Link to this definition"></a></dt>
+<dd><p>Loads the stars dataset for use in segmentation.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>pd.DataFrame: Bright stars dataset.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="galaxy.data.DatasetsInfo.load_non_clusters">
+<span class="sig-name descname"><span class="pre">load_non_clusters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pandas.DataFrame</span></span></span><a class="headerlink" href="#galaxy.data.DatasetsInfo.load_non_clusters" title="Link to this definition"></a></dt>
+<dd><p>Loads the negative class dataset.
+Currently uses SGA and TYC2 catalogues.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>pd.DataFrame: Negative class dataset.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="galaxy.data.datasets_collection">
+<span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">datasets_collection</span></span><a class="headerlink" href="#galaxy.data.datasets_collection" title="Link to this definition"></a></dt>
+<dd><p>Generate object that are not present in any of currently included datasets</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="galaxy.data.filter_candidates">
+<span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">filter_candidates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">candidates</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">astropy.coordinates.SkyCoord</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_len</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">astropy.coordinates.SkyCoord</span></span></span><a class="headerlink" href="#galaxy.data.filter_candidates" title="Link to this definition"></a></dt>
+<dd><p>Filters candidate objects based on angular distance and galactic latitude.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>candidates (coord.SkyCoord): SkyCoord object containing candidate objects.
+max_len (int): Maximum number of filtered candidates to return.</p>
+</dd>
+<dt>Returns:</dt><dd><p>coord.SkyCoord: Filtered SkyCoord object.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="galaxy.data.generate_random">
+<span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">generate_random</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_sim</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_len</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2000</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pandas.DataFrame</span></span></span><a class="headerlink" href="#galaxy.data.generate_random" title="Link to this definition"></a></dt>
+<dd><p>Generates random sky coordinates for candidates.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>len (int, optional): Number of candidates to generate. Defaults to 7500.</p>
+</dd>
+<dt>Returns:</dt><dd><p>coord.SkyCoord: SkyCoord object containing generated candidates.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="galaxy.data.generate_random_based">
+<span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">generate_random_based</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">required_num</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../util/index.html#galaxy.util.DataPart" title="galaxy.util.DataPart"><span class="pre">galaxy.util.DataPart</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">pandas.DataFrame</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#galaxy.data.generate_random_based" title="Link to this definition"></a></dt>
+<dd><p>Generates random candidates based on existing datasets.
+Basically required for normalizing data based on random fields.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>required_num (int, optional): Number of candidates to generate. Defaults to 100.</p>
+</dd>
+<dt>Returns:</dt><dd><p>coord.SkyCoord: SkyCoord object containing generated candidates.</p>
+</dd>
+</dl>
+<p>#     ТЕХНИЧЕСКИЕ ШОКОЛАДКИ???
+# /usr/local/lib/python3.10/dist-packages/astropy/coordinates/angles/core.py in _validate_angles(self, angles)
+#     647                     f”&lt;= 90 deg, got {angles.to(u.degree)}”
+#     648                 )
+# –&gt; 649             raise ValueError(
+#     650                 “Latitude angle(s) must be within -90 deg &lt;= angle ”
+#     651                 f”&lt;= 90 deg, got {angles.min().to(u.degree)} &lt;= “</p>
+<p>ValueError: Latitude angle(s) must be within -90 deg &lt;= angle &lt;= 90 deg, got -100.8107 deg &lt;= angle &lt;= 106.2399 deg</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="galaxy.data.train_val_test_split">
+<span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">train_val_test_split</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../util/index.html#galaxy.util.DataPart" title="galaxy.util.DataPart"><span class="pre">galaxy.util.DataPart</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">pandas.DataFrame</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#galaxy.data.train_val_test_split" title="Link to this definition"></a></dt>
+<dd><p>Splits the dataset into training, validation, and test sets.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><p>dict[DataPart, pd.DataFrame]: Dictionary mapping data parts to DataFrames.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="galaxy.data.ddos">
+<span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">ddos</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">already_ddosed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#galaxy.data.ddos" title="Link to this definition"></a></dt>
+<dd><p>Generates cutouts for all data splits and saves them.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="galaxy.data.download_sample">
+<span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">download_sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#galaxy.data.download_sample" title="Link to this definition"></a></dt>
+<dd><p>Downloads dataset requested by the user.
+If the script fails to download it by link, WISE data will be ddosed (requires VPN)</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="galaxy.data.create_dataloaders">
+<span class="sig-prename descclassname"><span class="pre">galaxy.data.</span></span><span class="sig-name descname"><span class="pre">create_dataloaders</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dataset</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../util/index.html#galaxy.util.DataPart" title="galaxy.util.DataPart"><span class="pre">galaxy.util.DataPart</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.utils.data.Dataset</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../util/index.html#galaxy.util.DataPart" title="galaxy.util.DataPart"><span class="pre">galaxy.util.DataPart</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">torch.utils.data.DataLoader</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#galaxy.data.create_dataloaders" title="Link to this definition"></a></dt>
+<dd><p>Creates datasets and dataloaders for each data part.</p>
+<dl class="simple">
+<dt>Returns:</dt><dd><dl class="simple">
+<dt>tuple[dict[DataPart, Dataset], dict[DataPart, DataLoader]]:</dt><dd><p>Dictionary of datasets and corresponding dataloaders.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../grabber/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">galaxy.grabber</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../config/index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">galaxy.config</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; FreeMakers
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">galaxy.data</a><ul>
+<li><a class="reference internal" href="#attributes">Attributes</a></li>
+<li><a class="reference internal" href="#classes">Classes</a></li>
+<li><a class="reference internal" href="#functions">Functions</a></li>
+<li><a class="reference internal" href="#module-contents">Module Contents</a><ul>
+<li><a class="reference internal" href="#galaxy.data.shift_and_mirror_pad"><code class="docutils literal notranslate"><span class="pre">shift_and_mirror_pad()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.ShiftAndMirrorPadTransform"><code class="docutils literal notranslate"><span class="pre">ShiftAndMirrorPadTransform</span></code></a><ul>
+<li><a class="reference internal" href="#galaxy.data.ShiftAndMirrorPadTransform.max_shift_x"><code class="docutils literal notranslate"><span class="pre">ShiftAndMirrorPadTransform.max_shift_x</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.ShiftAndMirrorPadTransform.max_shift_y"><code class="docutils literal notranslate"><span class="pre">ShiftAndMirrorPadTransform.max_shift_y</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.ShiftAndMirrorPadTransform.shift_x"><code class="docutils literal notranslate"><span class="pre">ShiftAndMirrorPadTransform.shift_x</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.ShiftAndMirrorPadTransform.shift_y"><code class="docutils literal notranslate"><span class="pre">ShiftAndMirrorPadTransform.shift_y</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.ShiftAndMirrorPadTransform.apply_shift"><code class="docutils literal notranslate"><span class="pre">ShiftAndMirrorPadTransform.apply_shift()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.ShiftAndMirrorPadTransform.__call__"><code class="docutils literal notranslate"><span class="pre">ShiftAndMirrorPadTransform.__call__()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#galaxy.data.ClusterDataset"><code class="docutils literal notranslate"><span class="pre">ClusterDataset</span></code></a><ul>
+<li><a class="reference internal" href="#galaxy.data.ClusterDataset.images_dir_path"><code class="docutils literal notranslate"><span class="pre">ClusterDataset.images_dir_path</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.ClusterDataset.description_df"><code class="docutils literal notranslate"><span class="pre">ClusterDataset.description_df</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.ClusterDataset.transform"><code class="docutils literal notranslate"><span class="pre">ClusterDataset.transform</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.ClusterDataset.__len__"><code class="docutils literal notranslate"><span class="pre">ClusterDataset.__len__()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.ClusterDataset.__getitem__"><code class="docutils literal notranslate"><span class="pre">ClusterDataset.__getitem__()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.ClusterDataset._read_img"><code class="docutils literal notranslate"><span class="pre">ClusterDataset._read_img()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.ClusterDataset.show_img"><code class="docutils literal notranslate"><span class="pre">ClusterDataset.show_img()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#galaxy.data.download_data"><code class="docutils literal notranslate"><span class="pre">download_data()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.get_positive_class"><code class="docutils literal notranslate"><span class="pre">get_positive_class()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.get_cluster_catalog"><code class="docutils literal notranslate"><span class="pre">get_cluster_catalog()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.get_negative_class"><code class="docutils literal notranslate"><span class="pre">get_negative_class()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.get_non_cluster_catalog"><code class="docutils literal notranslate"><span class="pre">get_non_cluster_catalog()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.get_stars"><code class="docutils literal notranslate"><span class="pre">get_stars()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.DatasetsInfo"><code class="docutils literal notranslate"><span class="pre">DatasetsInfo</span></code></a><ul>
+<li><a class="reference internal" href="#galaxy.data.DatasetsInfo._clusters"><code class="docutils literal notranslate"><span class="pre">DatasetsInfo._clusters</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.DatasetsInfo._expanded_clusters"><code class="docutils literal notranslate"><span class="pre">DatasetsInfo._expanded_clusters</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.DatasetsInfo._stars"><code class="docutils literal notranslate"><span class="pre">DatasetsInfo._stars</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.DatasetsInfo._non_clusters"><code class="docutils literal notranslate"><span class="pre">DatasetsInfo._non_clusters</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.DatasetsInfo._test_sample"><code class="docutils literal notranslate"><span class="pre">DatasetsInfo._test_sample</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.DatasetsInfo.load_clusters"><code class="docutils literal notranslate"><span class="pre">DatasetsInfo.load_clusters()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.DatasetsInfo.load_test_sample"><code class="docutils literal notranslate"><span class="pre">DatasetsInfo.load_test_sample()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.DatasetsInfo.load_stars"><code class="docutils literal notranslate"><span class="pre">DatasetsInfo.load_stars()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.DatasetsInfo.load_non_clusters"><code class="docutils literal notranslate"><span class="pre">DatasetsInfo.load_non_clusters()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#galaxy.data.datasets_collection"><code class="docutils literal notranslate"><span class="pre">datasets_collection</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.filter_candidates"><code class="docutils literal notranslate"><span class="pre">filter_candidates()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.generate_random"><code class="docutils literal notranslate"><span class="pre">generate_random()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.generate_random_based"><code class="docutils literal notranslate"><span class="pre">generate_random_based()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.train_val_test_split"><code class="docutils literal notranslate"><span class="pre">train_val_test_split()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.ddos"><code class="docutils literal notranslate"><span class="pre">ddos()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.download_sample"><code class="docutils literal notranslate"><span class="pre">download_sample()</span></code></a></li>
+<li><a class="reference internal" href="#galaxy.data.create_dataloaders"><code class="docutils literal notranslate"><span class="pre">create_dataloaders()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/scripts/furo.js?v=5fa4622c"></script>
+    </body>
+</html>

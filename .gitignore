@@ -1,0 +1,23 @@
+*.tmp
+storage/*
+!storage/data/description/mean_std_by_channel.json
+wandb
+
+poetry.lock
+venv
+
+sandbox.ipynb
+
+*/__pycache__/*
+__pycache__/*
+
+
+# Ignore dynaconf secret files
+.secrets.*
+
+.DS_Store
+
+# Sphinx documentation
+docs/_build/
+
+*.pyc
