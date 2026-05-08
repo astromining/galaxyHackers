@@ -258,7 +258,8 @@ if args.segment:
     for model_name, model, _ in selected_models:
         segmentation.create_segmentation_plots(
             model, 
-            model_name, 
+            model_name,
+            model_size,
             dataset,
             n_in_channels=n_in_channels, 
             num_epochs=num_epochs,

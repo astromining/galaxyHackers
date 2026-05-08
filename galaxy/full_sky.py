@@ -552,10 +552,11 @@ def _run_blocks(
             logger,
         )
 
-        model_module = MODEL_REGISTRY[manifest["model_name"]]
+        model_module, model_size = MODEL_REGISTRY[manifest["model_name"]]
         model, checkpoint_path = segmentation.load_model(
             model_module=model_module,
             model_name=manifest["model_name"],
+            model_size=model_size,
             n_in_channels=int(manifest["n_in_channels"]),
             optimizer_name=manifest["optimizer_name"],
             checkpoint_path=paths.checkpoint,
@@ -827,10 +828,11 @@ def _start_command(args: argparse.Namespace) -> int:
             args.center_step,
         )
 
-        model_module = MODEL_REGISTRY[args.model]
+        model_module, model_size = MODEL_REGISTRY[manifest["model_name"]]
         model, checkpoint_path = segmentation.load_model(
             model_module=model_module,
             model_name=args.model,
+            model_size=model_size,
             n_in_channels=len(segmentation.ACT_FULL_SKY_BAND_ORDER),
             optimizer_name=args.optimizer,
             checkpoint_path=paths.checkpoint,

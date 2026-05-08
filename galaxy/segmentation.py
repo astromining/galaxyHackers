@@ -101,26 +101,21 @@ def create_inference_transform(dataset: str) -> InferenceTransform:
     return InferenceTransform(dataset)
 
 
-def build_model(model_module, model_name: str, n_in_channels: int) -> torch.nn.Module:
+def build_model(model_module, model_name, model_size: str | None = None, n_in_channels: int = 3) -> torch.nn.Module:
     """Instantiates a model architecture for a named training configuration."""
-    if "YOLO12" in model_name:
-        return model_module.load_model(
-            in_channels=n_in_channels,
-            n_out_classes=1,
-            model_size=model_name[-1],
-        )
-    return model_module.load_model(in_channels=n_in_channels, n_out_classes=1)
+    return model_module.load_model(in_channels=n_in_channels, n_out_classes=1, model_size=model_size)
 
 
 def load_model(
     model_module,
     model_name: str,
+    model_size: str | None,
     n_in_channels: int,
     optimizer_name: str,
     checkpoint_path: Path | None = None,
 ):
     """Loads a trained model together with its checkpoint path."""
-    model = build_model(model_module, model_name, n_in_channels)
+    model = build_model(model_module, model_name, model_size, n_in_channels)
 
     if checkpoint_path is None:
         checkpoint_path = best_model_checkpoint_path(model_name, optimizer_name)
@@ -597,6 +592,7 @@ def create_segmentation_plot(
 def create_segmentation_plots(
     model_module,
     model_name: str,
+    model_size: str | None,
     dataset: str,
     n_in_channels: int,
     num_epochs: int,
@@ -604,7 +600,7 @@ def create_segmentation_plots(
 ) -> list[Path]:
     """Creates local segmentation plots for all predefined sample regions."""
     del num_epochs
-    model, _ = load_model(model_module, model_name, n_in_channels, optimizer_name)
+    model, _ = load_model(model_module, model_name, model_size, n_in_channels, optimizer_name)
 
     outputs: list[Path] = []
     try:

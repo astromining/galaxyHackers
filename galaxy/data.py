@@ -983,7 +983,7 @@ def create_dataloaders(dataset) -> tuple[dict[DataPart, Dataset], dict[DataPart,
 
     train_transforms = [
         *eval_transforms,
-        ShiftAndMirrorPadTransform(),
+        # ShiftAndMirrorPadTransform(),
         transforms.RandomRotation(15),
         transforms.RandomHorizontalFlip(),
     ]
@@ -1007,7 +1007,7 @@ def create_dataloaders(dataset) -> tuple[dict[DataPart, Dataset], dict[DataPart,
         img_path = os.path.join(settings.DATA_PATH, dataset_name, part.value)
         csv_path = os.path.join(settings.DESCRIPTION_PATH, dataset_name, f"{part.value}.csv")
 
-        if part in {DataPart.TRAIN, DataPart.TEST}:
+        if part in {DataPart.TRAIN, DataPart.VALIDATE, DataPart.TEST}:
             try:
                 temp_df = pd.read_csv(csv_path)
                 counts = get_stats(temp_df)

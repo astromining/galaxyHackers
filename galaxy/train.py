@@ -27,6 +27,16 @@ from datetime import datetime
 torch.manual_seed(settings.SEED)
 
 IS_CLUSTER_THRESHOLD = 0.5
+PATIENCE = 50
+DELTA = 0.01 # percentage change in loss
+
+class EarlyStopping:
+    def __init__(self, patience=PATIENCE, delta=DELTA):
+        self.patience = patience
+        self.delta = delta
+        self.no_improvement_count = 0
+        self.stop_training = False
+
 
 class Trainer:
     """Trainer class for managing model training, validation, and testing."""
@@ -41,7 +51,7 @@ class Trainer:
         train_eval_dataloader: DataLoader,
         val_dataloader: DataLoader,
         comet_experiment: Optional[Experiment] = None,
-        mlflow_experiment: Optional[mlflow] = None,
+        mlflow_experiment: Optional[Any] = None,
         criterion: Optional[nn.Module] = None,
         lr_scheduler: Optional[LRScheduler] = None,
         lr_scheduler_type: str = "per_epoch",
@@ -72,7 +82,20 @@ class Trainer:
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.model = self.model.to(self.device)
         self.global_step = 0
+        self.no_improvement_count = 0
+
         self.cache = self.cache_states()
+
+    def check_early_stop(self, val_loss_current, best_loss):
+        if val_loss_current < best_loss * (1 - DELTA):
+            self.no_improvement_count = 0
+            return False
+
+        self.no_improvement_count += 1
+        if self.no_improvement_count >= PATIENCE:
+            print(f"Stopping early, no improvement has been observed for {PATIENCE} epochs.")
+            return True
+        return False
 
     def post_train_batch(self) -> None:
         """Post-processing after each training batch."""
@@ -171,7 +194,7 @@ class Trainer:
         model = self.model
         optimizer = self.optimizer
 
-        best_loss = float("inf")  # +inf
+        best_loss = float("inf")
 
         #  element 0 in tuple - # of the epoch, 1 - loss, 2 - accuracy
         train_data_list = []
@@ -233,6 +256,9 @@ class Trainer:
             self.log_metrics(loss=val_loss, acc=val_acc, mode="val", epoch=epoch)
 
             val_data_list.append((epoch, val_loss, val_acc))
+
+            if epoch >= 1 and self.check_early_stop(val_loss_current=val_loss, best_loss=best_loss):
+                break
 
             if val_loss < best_loss:
                 self.save_checkpoint()

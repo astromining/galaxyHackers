@@ -4,14 +4,17 @@ import torch.optim as optim
 import torch_optimizer
 
 from galaxy.models import (
+    alexnet,
     alexnet_vgg,
     baseline,
     cnn_mlp,
     densenet,
-    effnet,
     resnet18,
+    spinalnet_effnet,
+    effnet,
     spinalnet_resnet,
     spinalnet_vgg,
+    vgg16,
     vitL16,
     yolo_class,
     swin,
@@ -22,7 +25,10 @@ from galaxy.models import (
 ALL_MODELS = [
     ("Baseline", baseline, None), #the last one - model size and version
     ("ResNet18", resnet18, None),
-    ("EfficientNet", effnet, None),
+    ("SpinalNet_EfficientNet_b0", spinalnet_effnet, "b0"),
+    ("SpinalNet_EfficientNet_b1", spinalnet_effnet, "b1"),
+    ("EfficientNet_b0", effnet, "b0"),
+    ("EfficientNet_b1", effnet, "b1"),
     ("DenseNet", densenet, None),
     ("SpinalNet_ResNet", spinalnet_resnet, None),
     ("SpinalNet_VGG", spinalnet_vgg, None),
@@ -41,19 +47,29 @@ ALL_MODELS = [
     ("SwinV2_Tiny", swin, "v2_tiny"),
     ("DavitTiny", davit, "tiny"),
     ("DavitSmall", davit, "small"),
+    ("VGG16", vgg16, None),
+    ("AlexNet", alexnet, None),
 ]
 
-models_dict = [(model_name, model_loader) for model_name, model_loader, _ in ALL_MODELS]
-MODEL_REGISTRY = dict(models_dict)
+# models_dict = [(model_name, model_loader) for model_name, model_loader, _ in ALL_MODELS]
+# MODEL_REGISTRY = dict(models_dict)
+MODEL_REGISTRY = {
+    model_name: (model_loader, model_size) 
+    for model_name, model_loader, model_size in ALL_MODELS
+}
 
 DEFAULT_TRAIN_MODELS = [
-    "Baseline",
     "ResNet18",
-    "EfficientNet",
+    "SpinalNet_EfficientNet_b0",
+    "SpinalNet_EfficientNet_b1",
+    "EfficientNet_b0",
+    "EfficientNet_b1",
     "DenseNet",
     "SpinalNet_ResNet",
     "SpinalNet_VGG",
     "ViTL16",
+    "VGG16",
+    "AlexNet",
     "AlexNet_VGG",
     "CNN_MLP",
     "YOLO12n",
